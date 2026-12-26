@@ -113,7 +113,8 @@ export function estimate(input) {
     (campus
       ? ' Campus-only data requires a campus-hosted private environment.'
       : ' Data may leave campus, so public hosting is suitable.')
-  const delta = rows[0].total - monthly
+  // Subtract in paise so a cash-flow tie never counts as a cheaper month.
+  const deltaPaise = Math.round(rows[0].total * 100) - monthly * 100
   mix.total = money(mix.compute + rows[0].storage + rows[0].transfer)
   mix.peakExtra = vm.peak - mix.base
   const upfront = servers * r.hardware
@@ -126,6 +127,7 @@ export function estimate(input) {
     paas,
     mix,
     ownership: { servers, upfront, monthly },
-    breakEven: delta > 0 ? Math.floor(upfront / delta) + 1 : null,
+    breakEven:
+      deltaPaise > 0 ? Math.floor((upfront * 100) / deltaPaise) + 1 : null,
   }
 }

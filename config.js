@@ -4,6 +4,11 @@ export const rates = {
   delay: 1,
   days: 30,
   sizes: { Small: [100, 4], Medium: [200, 8], Large: [400, 16] },
+  vmSpecs: {
+    Small: { vcpu: 2, ramGB: 4 },
+    Medium: { vcpu: 4, ramGB: 8 },
+    Large: { vcpu: 8, ramGB: 16 },
+  },
   paas: [150, 6],
   paasStep: 1,
   reservedDiscount: 0.4,

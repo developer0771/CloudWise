@@ -74,6 +74,7 @@ function table(id, head, rows) {
 }
 function profile(index, custom) {
   $('template').selectedIndex = index
+  $('template').dataset.applied = index
   traffic = custom || templates[index]
   $('bars').replaceChildren(
     ...traffic.map((v, i) => {
@@ -85,10 +86,16 @@ function profile(index, custom) {
   )
 }
 function read() {
-  if (!$('inputs').checkValidity() || !$('name').value.trim())
-    throw Error(
-      'Enter a scenario name, whole users and valid non-negative GB values.',
-    )
+  if (!$('name').value.trim()) throw Error('Enter a scenario name.')
+  if (!$('users').checkValidity())
+    throw Error('Users must be a whole number from 1 to 1,000,000.')
+  for (const [field, label] of [
+    ['storage', 'Storage'],
+    ['out', 'Data out'],
+  ]) {
+    if (!$(field).checkValidity())
+      throw Error(label + ' must be between 0 and 1,000,000 GB.')
+  }
   return {
     name: $('name').value.trim(),
     users: $('users').valueAsNumber,
@@ -111,8 +118,17 @@ function apply(values) {
   }
 }
 // Both charts use numeric data only. Scenario names always use textContent.
-function plot(id, a, b, peak, step, breaches = []) {
-  const end = step ? 24 : a.length - 1
+function plot(
+  id,
+  a,
+  b,
+  peak,
+  step,
+  breaches = [],
+  horizon = 24,
+  crossover = null,
+) {
+  const end = horizon
   const x = (i) => 62 + (i * 628) / end,
     y = (v) => 172 - (150 * v) / peak
   const label = (i, j, t) =>
@@ -141,9 +157,13 @@ function plot(id, a, b, peak, step, breaches = []) {
             }).format(v),
       )
   }
-  for (let i = 0; i <= 6; i++) {
-    const pos = Math.round((i * end) / 6)
-    svg += label(x(pos), 198, step ? hour(pos) : 'M' + pos)
+  const ticks = end > 999 ? 3 : 6
+  for (let i = 0; i <= ticks; i++) {
+    const pos = Math.round((i * end) / ticks)
+    const month = new Intl.NumberFormat('en', { notation: 'compact' }).format(
+      pos,
+    )
+    svg += label(x(pos), 198, step ? hour(pos) : 'M' + month)
   }
   if (step)
     svg +=
@@ -151,7 +171,7 @@ function plot(id, a, b, peak, step, breaches = []) {
   for (const [index, series] of [a, b].entries()) {
     let d = 'M62 ' + y(series[0])
     series.forEach((v, i) => {
-      d += step ? 'V' + y(v) + 'H' + x(i + 1) : 'L' + x(i) + ' ' + y(v)
+      d += step ? 'V' + y(v) + 'H' + x(i + 1) : 'L' + x(i * end) + ' ' + y(v)
     })
     if (!index && step) svg += '<path d="' + d + 'V172H62Z" fill="#315cff13"/>'
     svg +=
@@ -164,6 +184,14 @@ function plot(id, a, b, peak, step, breaches = []) {
       '" ' +
       (step && index ? 'stroke-dasharray="7 4"' : '') +
       '/>'
+  }
+  if (crossover) {
+    const cx = x(crossover)
+    const cy = y(b[0] + ((b[1] - b[0]) * crossover) / end)
+    svg +=
+      '<path d="M' + cx + ' 20V172" stroke="#7951c9" stroke-dasharray="4 3"/>'
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#7951c9"/>'
+    svg += label(Math.max(135, Math.min(630, cx)), 13, 'Month ' + crossover)
   }
   for (const h of breaches)
     svg +=
@@ -212,9 +240,13 @@ function simulate() {
     (breaches.length
       ? 'SLA breaches at ' + breaches.map(hour).join(', ')
       : 'No SLA breaches') +
-    '. Hours below target capacity — ' +
-    misses.length +
-    '. Savings reflect running hours, including shortfalls.'
+    '. Target misses at ' +
+    (misses.map(hour).join(', ') || 'no hours') +
+    '. Fixed compute ' +
+    cash(result[key].fixed) +
+    ' vs running compute ' +
+    cash(result[key].compute) +
+    '. Savings include shortfalls.'
   table(
     'hourly',
     ['Hour', 'Req/s', 'Needed', 'Running', 'Capacity', 'Status'],
@@ -305,19 +337,31 @@ function draw(data) {
     ' plus ' +
     cash(monthly) +
     ' each month.'
-  const end = Math.min(120, Math.max(36, (breakEven || 0) + 6))
-  const cloud = Array.from({ length: end + 1 }, (_, m) => m * rows[0].total)
-  const own = cloud.map((_, m) => upfront + m * monthly)
-  plot('lines', cloud, own, Math.max(cloud[end], own[end]), false)
+  // Both cash flows are linear. Two endpoints suffice even for very late crossovers.
+  const end = Math.max(rates.months, Math.ceil((breakEven || 0) * 1.25))
+  const cloud = [0, end * rows[0].total]
+  const own = [upfront, upfront + end * monthly]
+  plot(
+    'lines',
+    cloud,
+    own,
+    Math.max(cloud[1], own[1]),
+    false,
+    [],
+    end,
+    breakEven,
+  )
   $('projection').textContent =
     'Month ' +
     end +
     ' · ' +
-    cash(cloud[end]) +
+    cash(cloud[1]) +
     ' cloud vs ' +
-    cash(own[end]) +
+    cash(own[1]) +
     ' on-premise. Constant demand, no replacement.' +
-    (breakEven > end ? ' Crossover lies beyond this 10-year view.' : '')
+    (breakEven > rates.months
+      ? ' This theoretical crossover exceeds the hardware amortisation period.'
+      : '')
   $('report').hidden = false
 }
 async function refresh() {
@@ -360,6 +404,7 @@ $('edit').onclick = edit
 $('template').onchange = (e) => {
   const i = e.target.selectedIndex
   if (i === 3) {
+    e.target.selectedIndex = Number(e.target.dataset.applied)
     edit()
     return
   }
@@ -485,6 +530,11 @@ $('run').onclick = async () => {
     for (const [label, fn] of [
       ['Recommendation', (x) => x.result.service + ' · ' + x.result.deployment],
       ['Users', (x) => x.workload.users],
+      ['Storage (GB)', (x) => x.workload.storage],
+      ['Outbound (GB)', (x) => x.workload.out],
+      ['Peak req/s', (x) => Math.max(...x.workload.traffic)],
+      ['OS access', (x) => (x.workload.os ? 'Required' : 'Optional')],
+      ['Campus only', (x) => (x.workload.campus ? 'Yes' : 'No')],
       ['VM size', (x) => x.workload.size || 'Small'],
       ['Peak VMs', (x) => x.result.vm.peak],
       ['VM breaches', (x) => x.result.vm.breaches.length],
@@ -522,6 +572,7 @@ async function init() {
   profile(0)
   const [health, r] = await Promise.all([api('/health'), api('/api/rates')])
   rates = r
+  $('period').textContent = r.days + ' days · INR'
   storageMode = health.storage
   $('status').textContent = {
     supabase: 'Cloud storage',
@@ -534,7 +585,12 @@ async function init() {
     ['Option', 'Capacity (req/s)', 'Rate'],
     [
       ...Object.entries(r.sizes).map(([name, [cap, cost]]) => [
-        name,
+        name +
+          ' · ' +
+          r.vmSpecs[name].vcpu +
+          ' vCPU, ' +
+          r.vmSpecs[name].ramGB +
+          ' GB RAM',
         cap,
         cash(cost) + '/hour',
       ]),
