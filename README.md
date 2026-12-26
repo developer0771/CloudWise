@@ -29,7 +29,7 @@ Compare monthly cloud costs, simulate traffic spikes and choose a service and de
 - Bill actual running hours for dynamic compute. Fixed waste = 100 × (1 − required instance-hours ÷ (24 × peak)). Savings compare dynamic compute with the same capacity kept at peak. Some savings can reflect temporarily insufficient capacity.
 - Reserved VMs and on-premise servers cover peak requirements. Assume SaaS and on-premise include storage and transfer. Round components to paise. Other assumptions above are explicit where the brief leaves timing or billing open.
 - The mixed plan anticipates demand and prices required hours. Test base counts of zero and each distinct hourly requirement. Between consecutive requirements the cost changes linearly, so an endpoint is optimal. The model can schedule capacity in advance.
-- Cash break-even is the first whole month when upfront hardware plus cumulative upkeep costs strictly less than cumulative on-demand bills. No crossover if the cloud bill is at most upkeep. The plot covers up to 120 months and the text reports later crossovers. Assume steady demand and no replacements. Monthly comparison uses amortisation instead.
+- Cash break-even is the first whole month when upfront hardware plus cumulative upkeep costs strictly less than cumulative on-demand bills. No crossover if the cloud bill is at most upkeep. The plot marks the first strictly cheaper month and extends past it. Crossovers beyond the amortisation period are theoretical. Assume steady demand and no replacements. Monthly comparison uses amortisation instead.
 - OS access selects IaaS. Otherwise campus-only workloads select PaaS. Otherwise choose SaaS when a suitable subscription costs at most PaaS, and PaaS when cheaper. Campus-only selects private hosting, otherwise public. Compare all five prices even when an option cannot meet the constraints.
 
 ## Technical architecture
@@ -94,9 +94,9 @@ Errors return an error string with 400 for invalid data, 404 for unknown routes 
 ## Important links
 
 - [Live planner](https://cloudwise-psi.vercel.app/) · [Health](https://cloudwise-psi.vercel.app/health) · [Public GitHub repository](https://github.com/developer0771/CloudWise)
-- Unlisted video URL pending publication.
-- [Local captioned walkthrough (2 min 21 s)](docs/CloudWise-demo.mp4) · [Diagram](docs/architecture.png) · [Editable diagram](docs/architecture.html)
-- [Deployment and submission](docs/DEPLOY.md) · [Viva practice](docs/VIVA.md)
+- [Drive demo · 2 min 26 s](https://drive.google.com/file/d/1L0UHMfLFRXLSYZOfrCo5mrTU2QENMJq0/view?usp=drivesdk) · Anyone with the link can view. The recording shows the live build before personalisation.
+- [Captioned MP4 backup](docs/CloudWise-demo.mp4) · [Diagram](docs/architecture.png) · [Editable diagram](docs/architecture.html)
+- [100-mark audit](docs/AUDIT.md) · [Deployment and submission](docs/DEPLOY.md) · [Viva practice](docs/VIVA.md)
 
 ## Declaration
 

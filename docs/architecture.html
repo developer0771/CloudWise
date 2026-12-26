@@ -8,10 +8,10 @@ aside{text-align:center;font-size:16px;color:#526480}strong{display:block;color:
 p{margin:12px 0;font-size:19px}footer{padding:23px 31px;border-left:5px solid #3461ec;background:#e5ecff;border-radius:0 15px 15px 0}
 </style><b>CLOUDWISE &nbsp; / &nbsp; PROBLEM 02 &nbsp; + &nbsp; DEPLOYMENT DESIGN</b>
 <h1>One public origin, three layers</h1>
-GitHub supplies the source and commit SHA for each Vercel deployment.
+The Vercel CLI deploys the GitHub revision and passes its commit SHA to the API.
 <section><article><b>01 &nbsp; FRONTEND</b><h2>Browser · Vercel CDN</h2><p>Static HTML, CSS and JS</p><p>Traffic editor, local classifier, charts and PDF printing</p><p>Recent links stay in the browser.</p></article>
 <aside>HTTPS<strong>⇄</strong>JSON</aside>
-<article><b>02 &nbsp; SERVERLESS PAAS</b><h2>Vercel · Node.js</h2><p>GET /health &amp; /api/rates</p><p>POST /api/estimate validates inputs and simulates 24 hours.</p><p>POST and GET /api/scenarios handle saves and reads by ID.</p></article>
+<article><b>02 &nbsp; SERVERLESS PAAS</b><h2>Vercel · Node.js</h2><p>GET /health &amp; /api/rates</p><p>POST /api/estimate validates inputs and simulates 24 hours.</p><p>POST /api/scenarios<br>GET /api/scenarios/{id}</p></article>
 <aside>PostgREST<strong>⇄</strong>HTTPS</aside>
 <article><b>03 &nbsp; MANAGED DATABASE</b><h2>Supabase · Postgres</h2><p>Persistent scenarios table</p><p>UUID, JSON workload and creation timestamp</p><p>Row-level security blocks direct browser access.</p></article></section>
 <footer><b>TRUST BOUNDARY</b><p>Only the server holds the database secret. The browser shares a random scenario URL. Opening that URL fetches the workload and recomputes the report. Estimates require no database call or server disk.</p></footer></html>

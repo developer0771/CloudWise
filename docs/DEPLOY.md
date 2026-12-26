@@ -64,11 +64,12 @@ The announcement lists **27 December 2026** as the deadline and evaluation by **
 
 - [ ] Full name, roll, section and verified personal variant
 - [ ] Problem 2, CloudWise
-- [ ] Public frontend, /health and GitHub links in README and form
+- [x] Public frontend, /health and GitHub links in README
+- [ ] Copy all final links into the submission form
 - [ ] [Architecture PNG](architecture.png) uploaded
 - [ ] Cloud services actually used and confirmed free-plan/no-card statement
 - [ ] Test login field — public planner, no login required
-- [ ] [Captioned local walkthrough](CloudWise-demo.mp4) reviewed. Record the live endpoint and personal variant if required. Upload a 2–3 minute demo as unlisted YouTube or a view-enabled Drive link and test signed out.
+- [x] [Live demo](https://drive.google.com/file/d/1L0UHMfLFRXLSYZOfrCo5mrTU2QENMJq0/view?usp=drivesdk) published with viewer access for anyone with the link. Review after adding the variant.
 - [ ] AI disclosure including generated code, tests, documentation and media
 - [ ] Personal originality statement only if true under the course rules
 - [ ] Form submitted with college account and receipt retained
