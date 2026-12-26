@@ -1,0 +1,6 @@
+.local
+.env*
+docs
+*.test.js
+local.js
+schema.sql

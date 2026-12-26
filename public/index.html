@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CloudWise · Cloud cost advisor</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#planner"
+          ><svg width="37" height="34" viewBox="0 0 40 34" fill="none">
+            <path
+              fill="#305dfa"
+              d="M10 29A9 9 0 0 1 8 11a12 12 0 0 1 23-1 9.6 9.6 0 0 1-1 19Z"
+            />
+            <path
+              d="m10 17 5 6 5-8 5 8 5-7"
+              stroke="white"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >CloudWise</a
+        >
+        <a href="#planner" data-i="grid">Planner</a
+        ><a href="#compare" data-i="compare">Compare</a
+        ><a href="#rules" data-i="book">How we decide</a>
+        <span id="status">Connecting</span>
+      </nav>
+    </header>
+    <main>
+      <section id="planner">
+        <div class="top">
+          <div>
+            <h1>Workload planner</h1>
+            <span>Compare cloud costs and simulate a day of traffic.</span>
+          </div>
+          <div class="actions">
+            <button id="print" data-i="download">Export PDF</button
+            ><button id="save" class="primary" data-i="save">
+              Save scenario
+            </button>
+          </div>
+        </div>
+        <div id="notice" role="status"></div>
+        <div class="grid">
+          <form id="inputs">
+            <div class="between">
+              <h2 data-i="sliders">Workload</h2>
+              <button type="reset" class="link" data-i="reset">Reset</button>
+            </div>
+            <button type="button" class="assist" data-i="spark" id="describe">
+              Describe your workload
+            </button>
+            <label
+              >Scenario name<input
+                id="name"
+                required
+                maxlength="70"
+                value="College ERP"
+            /></label>
+            <div class="pair">
+              <label
+                >Users<input
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  id="users"
+                  value="800"
+                  required /></label
+              ><label
+                >VM size<select id="size">
+                  <option>Small</option>
+                  <option>Medium</option>
+                  <option>Large</option>
+                </select></label
+              >
+              <label
+                >Storage (GB)<input
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="100"
+                  id="storage"
+                  required
+              /></label>
+              <label
+                >Data out (GB)<input
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  id="out"
+                  value="50"
+                  required
+              /></label>
+            </div>
+            <hr />
+            <div class="between">
+              <label for="template">Traffic profile</label
+              ><button type="button" class="link" id="edit" data-i="pen">
+                Edit curve
+              </button>
+            </div>
+            <select id="template">
+              <option>College ERP</option>
+              <option>Food delivery</option>
+              <option>Steady traffic</option>
+              <option>Custom</option>
+            </select>
+            <div id="bars"></div>
+            <div class="between ticks">
+              <span>00:00</span><span>12:00</span><span>23:00</span>
+            </div>
+            <hr />
+            <label class="switch"
+              >Require OS access<input
+                type="checkbox"
+                id="os"
+                role="switch" /></label
+            ><label class="switch"
+              >Keep data on campus<input
+                type="checkbox"
+                id="campus"
+                role="switch"
+            /></label>
+          </form>
+          <section id="report" hidden>
+            <article class="hero">
+              <small data-i="spark">RECOMMENDED SETUP</small>
+              <div class="model">
+                <strong id="model"></strong
+                ><span id="deployment" data-i="cloud">Public cloud</span>
+              </div>
+              <div id="reason"></div>
+            </article>
+            <article>
+              <div class="between">
+                <h2 data-i="wallet">Monthly cost comparison</h2>
+                <span class="badge">30 days · INR</span>
+              </div>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Option</th>
+                      <th>Compute</th>
+                      <th>Storage</th>
+                      <th>Transfer</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="costs"></tbody>
+                </table>
+              </div>
+              <aside id="note"></aside>
+            </article>
+            <article id="elastic">
+              <div class="between">
+                <h2 data-i="pulse">Elasticity simulator</h2>
+                <select aria-label="Simulation model" id="simulation">
+                  <option value="vm">IaaS VM</option>
+                  <option value="paas">PaaS</option>
+                </select>
+              </div>
+              <div id="metrics"></div>
+              <div class="legend">
+                <b>Needed</b><b>Running</b><b>Fixed peak</b>
+              </div>
+              <div id="chart"></div>
+              <p id="alerts"></p>
+              <details>
+                <summary>Hourly capacity and SLA details</summary>
+                <div class="scroll" id="hourly"></div>
+              </details>
+            </article>
+            <article id="plans">
+              <h2 data-i="compare">Reserved and on-demand mix</h2>
+              <p id="mix"></p>
+              <hr />
+              <h2 data-i="pulse">On-premise break-even</h2>
+              <p id="payback"></p>
+              <div class="legend"><b>On-demand</b><b>On-premise</b></div>
+              <div id="lines"></div>
+              <aside id="projection"></aside>
+            </article>
+          </section>
+        </div>
+      </section>
+      <section id="compare" hidden>
+        <div class="top">
+          <div>
+            <h1>Compare scenarios</h1>
+            Choose two saved workloads or paste their share links.
+          </div>
+        </div>
+        <article>
+          <div class="pair">
+            <label
+              >Scenario A<select id="pickA"></select
+              ><input
+                aria-label="Link A"
+                id="first"
+                placeholder="Paste a scenario link" /></label
+            ><label
+              >Scenario B<select id="pickB"></select
+              ><input
+                aria-label="Link B"
+                id="second"
+                placeholder="Paste a scenario link"
+            /></label>
+          </div>
+          <button id="run" class="primary" data-i="compare">
+            Compare scenarios
+          </button>
+          <div id="comparison" role="status" class="scroll"></div>
+        </article>
+      </section>
+      <section id="rules" hidden>
+        <div class="top"><h1>How we decide</h1></div>
+        <article>
+          <h2>Service and deployment rules</h2>
+          <ol>
+            <li>
+              OS access selects IaaS so you can configure the guest operating
+              system.
+            </li>
+            <li>Otherwise, campus-only data selects a campus-managed PaaS.</li>
+            <li>
+              Otherwise, we assume a suitable SaaS product exists and choose it
+              if its subscription costs at most the PaaS total. Higher
+              subscription costs select PaaS.
+            </li>
+            <li>
+              Campus-only data always selects private hosting. Otherwise we
+              recommend public hosting. Hybrid needs a separable workload and
+              community hosting needs a shared organisation policy. Neither is
+              assumed.
+            </li>
+          </ol>
+          <p>
+            The table compares hypothetical prices even when an option cannot
+            meet a requirement. Private hosting may require extra hardware. The
+            public rate card is a benchmark.
+          </p>
+          <h2>ABES Cloud rate card</h2>
+          <div id="rates" class="scroll"></div>
+          <p id="math"></p>
+          <h2>Scaling and billing</h2>
+          <p>
+            Start with enough instances at midnight. Add capacity after the
+            configured delay and release excess immediately. A target miss means
+            fewer instances than planned. An SLA breach means traffic exceeds
+            their full physical capacity. The hourly table shows both.
+          </p>
+          <p>
+            Repeat the day for a month. Dynamic bills use running hours,
+            including hours with insufficient capacity. Waste measures unneeded
+            hours at fixed peak. Savings compare fixed peak with actual running
+            hours. Reserved VMs and campus servers cover peak demand. SaaS and
+            on-premise include storage and transfer by assumption.
+          </p>
+          <p>
+            The mixed plan schedules capacity ahead of demand. Break-even
+            compares buying servers plus monthly upkeep with cumulative
+            on-demand bills, assuming constant demand and no replacement.
+          </p>
+          <h2>Sharing</h2>
+          <p>
+            Saved links are readable by anyone who has the URL. Use fictional
+            data. The recent list stays in this browser. Each save creates a new
+            snapshot of the inputs, recalculated at current rates when opened.
+          </p>
+        </article>
+      </section>
+      <footer>
+        CloudWise &nbsp; · &nbsp; ABES Cloud &nbsp; / &nbsp; Fictional rates for
+        simulation only
+      </footer>
+    </main>
+    <dialog id="curve">
+      <h2>Edit hourly traffic</h2>
+      <p>
+        Enter 24 requests-per-second values from 00:00 to 23:00, separated by
+        commas or spaces.
+      </p>
+      <textarea
+        id="traffic"
+        rows="4"
+        aria-label="Hourly requests per second"
+      ></textarea>
+      <p role="alert"></p>
+      <div class="actions">
+        <button>Cancel</button
+        ><button id="apply" class="primary">Apply curve</button>
+      </div>
+    </dialog>
+    <dialog id="smart">
+      <h2>Describe your workload</h2>
+      <p>
+        A local text classifier suggests a traffic profile. Include users, GB of
+        storage, GB of data out or a steady rate in rps. Review the suggested
+        changes before applying.
+      </p>
+      <textarea id="prompt" rows="4" aria-label="Workload description">
+Food delivery for 500 users, 80 GB storage, 20 GB data out, requires OS access</textarea>
+      <p id="preview"></p>
+      <div class="actions">
+        <button>Cancel</button
+        ><button id="fill" class="primary">Apply changes</button>
+      </div>
+    </dialog>
+    <dialog id="shared">
+      <h2>Scenario saved</h2>
+      <p id="privacy"></p>
+      <input id="url" readonly aria-label="Share URL" />
+      <p id="copied"></p>
+      <div class="actions">
+        <button>Done</button
+        ><button id="copy" class="primary">Copy link</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CloudWise architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1440px;height:810px;padding:60px 72px;color:#172548;font:21px/1.5 "Segoe UI",sans-serif;background:#f4f7fd}
+h1{font-size:48px;letter-spacing:-1.8px;margin:8px 0}h2{font-size:26px;margin:18px 0 12px}b{color:#315cef;font-size:16px;letter-spacing:2px}section{display:grid;grid-template-columns:1fr 122px 1.1fr 122px 1fr;align-items:center;margin:54px 0 38px}
+article{height:310px;padding:30px;background:white;border-radius:20px;border:1px solid #d6e2fc}
+article:nth-child(3){background:#2044c8;color:white}article:nth-child(3) b{color:#b8e6ff}
+aside{text-align:center;font-size:16px;color:#526480}strong{display:block;color:#3462f2;font-size:48px;line-height:1.1}
+p{margin:12px 0;font-size:19px}footer{padding:23px 31px;border-left:5px solid #3461ec;background:#e5ecff;border-radius:0 15px 15px 0}
+</style><b>CLOUDWISE &nbsp; / &nbsp; PROBLEM 02 &nbsp; + &nbsp; DEPLOYMENT DESIGN</b>
+<h1>One public origin, three layers</h1>
+GitHub supplies the source and commit SHA for each Vercel deployment.
+<section><article><b>01 &nbsp; FRONTEND</b><h2>Browser · Vercel CDN</h2><p>Static HTML, CSS and JS</p><p>Traffic editor, local classifier, charts and PDF printing</p><p>Recent links stay in the browser.</p></article>
+<aside>HTTPS<strong>⇄</strong>JSON</aside>
+<article><b>02 &nbsp; SERVERLESS PAAS</b><h2>Vercel · Node.js</h2><p>GET /health &amp; /api/rates</p><p>POST /api/estimate validates inputs and simulates 24 hours.</p><p>POST and GET /api/scenarios handle saves and reads by ID.</p></article>
+<aside>PostgREST<strong>⇄</strong>HTTPS</aside>
+<article><b>03 &nbsp; MANAGED DATABASE</b><h2>Supabase · Postgres</h2><p>Persistent scenarios table</p><p>UUID, JSON workload and creation timestamp</p><p>Row-level security blocks direct browser access.</p></article></section>
+<footer><b>TRUST BOUNDARY</b><p>Only the server holds the database secret. The browser shares a random scenario URL. Opening that URL fetches the workload and recomputes the report. Estimates require no database call or server disk.</p></footer></html>

@@ -1,0 +1,13 @@
+{
+  "name": "cloudwise",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env local.js",
+    "test": "node --test",
+    "verify": "node scripts/check-deployment.js"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

@@ -1,0 +1,16 @@
+export const rates = {
+  target: 0.7,
+  minimum: 1,
+  delay: 1,
+  days: 30,
+  sizes: { Small: [100, 4], Medium: [200, 8], Large: [400, 16] },
+  paas: [150, 6],
+  paasStep: 1,
+  reservedDiscount: 0.4,
+  subscription: 150,
+  hardware: 240000,
+  months: 36,
+  upkeep: 3000,
+  storage: 2,
+  transfer: 5,
+}

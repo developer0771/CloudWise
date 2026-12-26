@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 180">
+<defs>
+<pattern id="grid" width="92" height="44" patternUnits="userSpaceOnUse"><path d="M0 0 92 44M92 0 0 44" fill="none" stroke="#c5edff" stroke-opacity=".23"/></pattern>
+<linearGradient id="top" x2="1" y2=".7"><stop stop-color="#fff"/><stop offset="1" stop-color="#88c7ff"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#6ab1ff"/><stop offset=".5" stop-color="#a2e2ff"/><stop offset=".51" stop-color="#488fff"/><stop offset="1" stop-color="#2642c6"/></linearGradient>
+<g id="layer" stroke="#c8faff" stroke-width="1"><path fill="url(#side)" d="M-74 0v15q0 4 5 6l63 30q6 3 12 0l63-30q5-2 5-6V0Z"/><path fill="url(#top)" d="M-70-5l64-30q6-3 12 0L70-5q8 5 0 10L6 35q-6 3-12 0L-70 5q-8-5 0-10Z"/><path stroke="#2849c9" stroke-width="4" stroke-linecap="round" d="M-60 19l24 11.5"/><g fill="#5bfff2"><circle cx="53" cy="22" r="2.3"/><circle cx="61" cy="18" r="2.3"/></g></g></defs>
+<path fill="url(#grid)" d="M0 0h350v180H0z"/>
+<g fill="none" stroke="#81ecff" stroke-width="1.5"><path d="M185 90 70 145H20M150 100 48 51V20M230 105 321 62V27M219 124 300 163h50"/><g fill="white" stroke-width="3"><circle cx="48" cy="20" r="3"/><circle cx="70" cy="145" r="3"/><circle cx="321" cy="27" r="3"/><circle cx="300" cy="163" r="3"/></g></g>
+<g transform="translate(184 112)"><use href="#layer"/><use href="#layer" y="-30"/><use href="#layer" y="-60"/><path fill="#396cff" d="M-24-53c-12-6-2-15 10-15 7-12 40-9 39 2 15 2 11 14-1 14H-20Z"/></g></svg>
