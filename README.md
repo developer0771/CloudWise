@@ -36,7 +36,7 @@ Compare monthly cloud costs, simulate traffic spikes and choose a service and de
 
 ![CloudWise architecture](docs/architecture.png)
 
-| Layer | Planned service | Why |
+| Layer | Service | Why |
 | --- | --- | --- |
 | Frontend | Vercel static hosting, PaaS | Delivers HTML, CSS, JS and SVG from one public origin. No VM administration. |
 | API | Vercel Functions, serverless PaaS | Node validates JSON and computes estimates independently per request. |
@@ -49,7 +49,7 @@ Production refuses to save without Supabase. Only server code uses the database 
 
 ## Proof of zero cost
 
-Planned services are GitHub Free, Vercel Hobby and Supabase Free. No external model subscription is needed. Account creation, plan checks and the student's no-card/no-paid-plan confirmation are pending. Record the real plans and confirmation here before submitting. Stop if asked for payment details.
+The public GitHub repository hosts the source and test workflow. The Vercel workspace reports Hobby. The Supabase organisation reports Free and hosts CloudWise in Mumbai. No paid upgrade or card entry was used for this deployment. No external model subscription is needed.
 
 ## Scaling to 800 users
 

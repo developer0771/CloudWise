@@ -1,5 +1,18 @@
 # Deployment and submission
 
+## Existing deployment
+
+[CloudWise](https://cloudwise-psi.vercel.app/) runs on Vercel Hobby. The [repository](https://github.com/developer0771/CloudWise) is public. The production project uses CLI deployments because GitHub account linking is pending. A push alone runs tests without publishing a new deployment. The Supabase project is CloudWise in Mumbai.
+
+For an update, first run tests, push the intended revision, check the working tree is clean and confirm the local HEAD matches GitHub main. Use the linked Vercel project and its production environment variables. In PowerShell run the following before the submission freeze.
+
+```powershell
+$sha = git rev-parse HEAD
+vercel.cmd deploy --prod --scope sudhanshu10 --env "COMMIT_SHA=$sha"
+```
+
+Verify [health](https://cloudwise-psi.vercel.app/health) and follow the checks below. The initial setup instructions are for a fresh checkout or a new installation. Skip repository creation and database provisioning for the existing deployment.
+
 ## Prepare the project
 
 1. Confirm the roll-number variant with the coordinator. Add the rule, a boundary test and its explanation to How we decide and README. Fill in your name, section and roll number. The variant mapping was absent from the supplied brief.
