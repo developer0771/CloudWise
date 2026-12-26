@@ -6,7 +6,7 @@ process.env.VERCEL_GIT_COMMIT_SHA = 'test-sha'
 process.env.ROLL_NO = '00123'
 process.env.SUPABASE_URL = 'https://example.invalid'
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'sb_secret_mock'
-const { handle } = await import('./server.js')
+const { handle } = await import('./handler.js')
 const input = {
   name: 'Demo',
   users: 3,
@@ -52,7 +52,7 @@ test('Supabase request, read after module reload and graceful outage with mock t
   })
   assert.equal(res.status, 201)
   const { id } = await res.json()
-  const { handle: again } = await import('./server.js?restart')
+  const { handle: again } = await import('./handler.js?restart')
   server.removeListener('request', handle).on('request', again)
   const path = origin + '/api/scenarios/' + id
   assert.deepEqual((await (await real(path)).json()).workload, input)
@@ -62,7 +62,7 @@ test('Supabase request, read after module reload and graceful outage with mock t
 test('production cannot fall back to local disk', async () => {
   delete process.env.SUPABASE_URL
   delete process.env.SUPABASE_SERVICE_ROLE_KEY
-  const { handle: unconfigured } = await import('./server.js?offline')
+  const { handle: unconfigured } = await import('./handler.js?offline')
   let status
   await unconfigured(
     Object.assign([], {

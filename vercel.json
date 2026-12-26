@@ -1,4 +1,6 @@
 {
+  "framework": null,
+  "outputDirectory": "public",
   "rewrites": [
     { "source": "/health", "destination": "/api/health" },
     { "source": "/scenario/:id", "destination": "/index.html" }

@@ -24,7 +24,7 @@
 | --- | --- |
 | config.js | Where capacity, target, delay and prices are defined |
 | engine.js | Input validation, sizing, delayed active capacity, five rows, recommendation, mix and crossover |
-| server.js | Request limits, health metadata, safe field selection, UUID and storage adapter |
+| handler.js | Request limits, health metadata, safe field selection, UUID and storage adapter |
 | api/ and vercel.json | Entry points and rewrites for cloud requests |
 | local.js | Loopback development server |
 | schema.sql | UUID primary key, workload JSONB, server permissions and row-level security |

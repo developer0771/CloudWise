@@ -93,7 +93,8 @@ Errors return an error string with 400 for invalid data, 404 for unknown routes 
 
 ## Important links
 
-- Live URL, public /health, GitHub URL and unlisted video URL pending deployment and publication.
+- [Live planner](https://cloudwise-psi.vercel.app/) · [Health](https://cloudwise-psi.vercel.app/health) · [Public GitHub repository](https://github.com/developer0771/CloudWise)
+- Unlisted video URL pending publication.
 - [Local captioned walkthrough (2 min 21 s)](docs/CloudWise-demo.mp4) · [Diagram](docs/architecture.png) · [Editable diagram](docs/architecture.html)
 - [Deployment and submission](docs/DEPLOY.md) · [Viva practice](docs/VIVA.md)
 

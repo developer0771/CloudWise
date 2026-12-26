@@ -4,7 +4,7 @@ import { unlink } from 'node:fs/promises'
 process.env.NODE_ENV = 'test'
 for (const key of ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'RENDER'])
   delete process.env[key]
-const { handle } = await import('./server.js')
+const { handle } = await import('./handler.js')
 async function request(url, body, expected = 200) {
   const req = Object.assign(body ? [Buffer.from(JSON.stringify(body))] : [], {
     url,

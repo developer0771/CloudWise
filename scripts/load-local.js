@@ -1,5 +1,5 @@
 import { createServer, Agent, request } from 'node:http'
-import { handle } from '../server.js'
+import { handle } from '../handler.js'
 import { performance } from 'node:perf_hooks'
 import assert from 'node:assert/strict'
 
